@@ -1,0 +1,183 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & THEMING (CSS Custom Variables)
+   ========================================================================== */
+:root {
+    /* Light Mode Palette (Default) */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --accent: #005fcc;
+    --accent-hover: #004494;
+    --border-color: #dee2e6;
+    --transition-speed: 0.3s;
+}
+
+/* Dark Mode Theme Definition */
+[data-theme="dark"] {
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --text-primary: #f8f9fa;
+    --text-secondary: #adb5bd;
+    --accent: #339af0;
+    --accent-hover: #228be6;
+    --border-color: #2c2e33;
+}
+
+/* Reset & Global Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* ==========================================================================
+   2. MACRO LAYOUT (Mobile-First CSS Grid)
+   ========================================================================== */
+.site-wrapper {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column layout for mobile */
+    grid-template-areas: 
+        "header"
+        "nav"
+        "main"
+        "footer";
+    min-height: 100vh;
+}
+
+header { grid-area: header; }
+nav { grid-area: nav; }
+main { grid-area: main; }
+footer { grid-area: footer; }
+
+/* ==========================================================================
+   3. COMPONENT ALIGNMENT (Flexbox)
+   ========================================================================== */
+/* Header & Theme Switcher Alignment */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.theme-toggle {
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color var(--transition-speed);
+}
+
+.theme-toggle:hover, .theme-toggle:focus-visible {
+    background-color: var(--accent-hover);
+}
+
+/* Navigation Menu Alignment */
+nav {
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column; /* Stack vertically on mobile */
+    gap: 0.5rem;
+    list-style: none;
+    padding: 1rem;
+}
+
+nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    display: block;
+    border-radius: 4px;
+}
+
+nav a:hover, nav a[aria-current="page"] {
+    color: var(--accent);
+    background-color: var(--bg-secondary);
+}
+
+/* Main Content Layout & Cards */
+main {
+    padding: 1.5rem;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column for mobile cards */
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE ARCHITECTURE (Media Queries)
+   ========================================================================== */
+
+/* Tablet Viewports */
+@media (min-width: 768px) {
+    nav ul {
+        flex-direction: row; /* Horizontal navigation bar */
+        justify-content: center;
+        gap: 2rem;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2-column card layout */
+    }
+}
+
+/* Desktop Viewports */
+@media (min-width: 1024px) {
+    .site-wrapper {
+        grid-template-columns: 240px 1fr; /* Sidebar navigation layout */
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas: 
+            "header header"
+            "nav    main"
+            "footer footer";
+    }
+
+    nav {
+        border-bottom: none;
+        border-right: 1px solid var(--border-color);
+        background-color: var(--bg-secondary);
+    }
+
+    nav ul {
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 1rem;
+        padding-top: 2rem;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3-column card layout */
+    }
+}

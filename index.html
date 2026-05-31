@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atika | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="site-wrapper">
+        
+        <header role="banner">
+            <div>
+                <h1>Atika</h1>
+                <p>IT Student & Developer</p>
+            </div>
+            <!-- Theme Toggle Button -->
+            <button class="theme-toggle" id="theme-btn" aria-label="Toggle dark mode">Switch Theme</button>
+        </header>
+
+        <nav aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main id="main-content">
+            <section aria-labelledby="projects-heading">
+                <h2 id="projects-heading">Featured Engineering Projects</h2>
+                
+                <!-- Project Grid Layout Showcase -->
+                <div class="project-grid">
+                    <article class="card">
+                        <h3>Financial Transactions Tracker</h3>
+                        <p>A secure application architecture built to monitor, audit, and visualize complex ledger flows seamlessly.</p>
+                    </article>
+
+                    <article class="card">
+                        <h3>Online Retail Ecosystem</h3>
+                        <p>An optimized end-to-end e-commerce infrastructure featuring structured workflows and relational object data design.</p>
+                    </article>
+
+                    <article class="card">
+                        <h3>System Analysis Dashboard</h3>
+                        <p>An administrative workspace processing data streams into interactive diagnostic metrics reporting charts.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer role="contentinfo">
+            <p>&copy; 2026 Atika. Built with clean responsive semantic design standards.</p>
+        </footer>
+
+    </div>
+
+    <!-- Script to toggle light/dark state using the CSS variables -->
+    <script>
+        const themeBtn = document.getElementById('theme-btn');
+        const htmlDoc = document.documentElement;
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = htmlDoc.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            htmlDoc.setAttribute('data-theme', newTheme);
+        });
+    </script>
+</body>
+</html>
